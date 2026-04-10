@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPS Business System</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4f6f8; color:#222; }
+    header { background:#111; color:#fff; padding:16px 24px; }
+    header h1 { margin:0; font-size:22px; }
+    nav { background:#f28c28; padding:10px 16px; display:flex; flex-wrap:wrap; gap:8px; }
+    nav a { color:#111; text-decoration:none; font-weight:bold; background:#fff; padding:8px 10px; border-radius:6px; }
+    .container { max-width:1200px; margin:20px auto; padding:0 16px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+    .card { background:#fff; border-radius:10px; padding:16px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th, td { padding:10px; border-bottom:1px solid #ddd; text-align:left; vertical-align:top; }
+    th { background:#111; color:#fff; }
+    form .row { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:12px; }
+    input, select, textarea { width:100%; padding:10px; border:1px solid #cdd4da; border-radius:6px; box-sizing:border-box; }
+    button { background:#111; color:#fff; padding:10px 16px; border:0; border-radius:6px; cursor:pointer; }
+    .alert { padding:10px 12px; margin-bottom:12px; border-radius:6px; }
+    .success { background:#dff0d8; }
+    .danger { background:#f2dede; }
+    .muted { color:#666; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Stanley Parking Solutions — Business System</h1>
+  </header>
+  {% if session.get('logged_in') %}
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('customers') }}">Customers</a>
+    <a href="{{ url_for('employees') }}">Employees</a>
+    <a href="{{ url_for('jobs') }}">Jobs</a>
+    <a href="{{ url_for('assignments') }}">Assignments</a>
+    <a href="{{ url_for('timesheets') }}">Timesheets</a>
+    <a href="{{ url_for('work_orders') }}">Work Orders</a>
+    <a href="{{ url_for('purchase_orders') }}">Purchase Orders</a>
+    <a href="{{ url_for('expenses') }}">Expenses</a>
+    <a href="{{ url_for('cash_payments') }}">Cash Payments</a>
+    <a href="{{ url_for('report_job_costing') }}">Job Costing</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+  {% endif %}
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

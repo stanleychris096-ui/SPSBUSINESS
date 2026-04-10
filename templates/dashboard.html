@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid">
+  <div class="card"><h3>Customers</h3><div>{{ customers }}</div></div>
+  <div class="card"><h3>Employees</h3><div>{{ employees }}</div></div>
+  <div class="card"><h3>Open Jobs</h3><div>{{ open_jobs }}</div></div>
+  <div class="card"><h3>Total Contract</h3><div>${{ '%.2f'|format(total_contract) }}</div></div>
+  <div class="card"><h3>Total Cost</h3><div>${{ '%.2f'|format(total_cost) }}</div></div>
+  <div class="card"><h3>Estimated Profit</h3><div>${{ '%.2f'|format(total_profit) }}</div></div>
+</div>
+
+<div class="card" style="margin-top:16px;">
+  <h2>Job Summary</h2>
+  <table>
+    <tr><th>Job</th><th>Customer</th><th>Contract</th><th>Total Cost</th><th>Profit</th><th>Wave</th></tr>
+    {% for job in jobs %}
+    {% set c = job_costs(job) %}
+    <tr>
+      <td>{{ job.job_number }}<br><span class="muted">{{ job.title }}</span></td>
+      <td>{{ job.customer.name }}</td>
+      <td>${{ '%.2f'|format(job.contract_amount or 0) }}</td>
+      <td>${{ '%.2f'|format(c.total_cost) }}</td>
+      <td>${{ '%.2f'|format(c.profit) }}</td>
+      <td>Estimate: {{ job.wave_estimate_number or '-' }}<br>Invoice: {{ job.wave_invoice_number or '-' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card" style="margin-top:16px;">
+  <h2>Recent Timesheets</h2>
+  <table>
+    <tr><th>Date</th><th>Employee</th><th>Job</th><th>Hours</th><th>Notes</th></tr>
+    {% for t in recent_timesheets %}
+    <tr><td>{{ t.work_date }}</td><td>{{ t.employee.full_name }}</td><td>{{ t.job.job_number }}</td><td>{{ t.hours }}</td><td>{{ t.notes or '' }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

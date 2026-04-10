@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:420px;margin:40px auto;">
+  <h2>Admin Login</h2>
+  <p class="muted">Default login: CSTANLEY / ASPHALT</p>
+  <form method="post">
+    <div class="row"><div><label>Username</label><input name="username" required></div></div>
+    <div class="row"><div><label>Password</label><input type="password" name="password" required></div></div>
+    <button type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}
